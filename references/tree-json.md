@@ -24,7 +24,6 @@
 | `searched` | | `[{"what": "…", "result": "…"}]`: searches already made without result. |
 | `versions` | | `[{"v": 3, "date": "…", "notes": "…"}]`: the change log, shown newest first. |
 | `footer` | | The footer line. |
-| `languages` | | A switch to other language versions of the page: `[{"label": "English"}, {"label": "Русский", "href": "ru.html", "lang": "ru"}]`. The entry without `href` is the current page. The selected person carries over. |
 
 ## People
 

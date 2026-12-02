@@ -207,17 +207,10 @@ a.cite:hover { color: var(--accent); text-decoration-style: solid; }
 .nowrap { white-space: nowrap; }
 .fam { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .03em; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0 7px; margin-inline-start: 4px; vertical-align: 1px; white-space: nowrap; }
 @media (prefers-reduced-motion: no-preference) { a { transition: color .15s ease; } }
-.lang { display: flex; justify-content: flex-end; padding-top: 12px; }
-.lang div { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; background: var(--surface); }
-.lang a, .lang span { font: 600 13px/1 var(--f-body); padding: 7px 12px; border-radius: 999px; text-decoration: none; color: var(--muted); }
-.lang a:hover { color: var(--ink); }
-.lang span { background: var(--accent); color: var(--bg); }
-.lang[hidden] { display: none; }
 </style>
 </head>
 <body>
 <div class="wrap">
-<nav class="lang narrow" id="lang" aria-label="Language" hidden></nav>
 
 <header class="narrow" id="head"></header>
 
@@ -513,15 +506,6 @@ a.cite:hover { color: var(--accent); text-decoration-style: solid; }
   }
   if (T.versions && T.versions.length) rec += '<section><h2>Changes</h2><ul class="log">' + T.versions.slice().reverse().map(function (v) { return '<li><b>v' + esc(v.v) + ' · ' + esc(v.date) + '</b>' + cited(v.notes) + '</li>'; }).join("") + '</ul></section>';
   document.getElementById("panel-records").innerHTML = rec;
-  // optional switch between language versions of the page; the hash keeps the selected person
-  if (T.languages) {
-    var lnav = document.getElementById("lang");
-    lnav.innerHTML = "<div>" + T.languages.map(function (l) {
-      return l.href ? '<a href="' + esc(l.href) + '" lang="' + esc(l.lang || "") + '" hreflang="' + esc(l.lang || "") + '">' + esc(l.label) + "</a>" : '<span aria-current="page">' + esc(l.label) + "</span>";
-    }).join("") + "</div>";
-    lnav.hidden = false;
-    lnav.addEventListener("click", function (e) { var a = e.target.closest("a"); if (a) a.href = a.getAttribute("href").split("#")[0] + location.hash; });
-  }
   document.getElementById("foot").innerHTML = cited(T.footer || "Research compiled with Claude. Corrections and documents from the family are welcome.");
 
   // ---- tabs ----
