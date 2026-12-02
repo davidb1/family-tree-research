@@ -181,6 +181,18 @@ Then publish. With the Artifact tool, publish `family-tree.html` and keep republ
 
 The page lays itself out from the father and mother links, so you never position boxes by hand. To change the page, change `tree.json` and rebuild; never edit the built HTML. The chart shows direct ancestors. Brothers and sisters appear behind the "+" on each box, and spouses who are not ancestors belong in the text.
 
+**Photos.** When the family sends photos of people who have died, save them in `photos/` and set `photo` (and optionally `photo_caption`) on the person or sibling (`references/tree-json.md`). The box shows a round thumbnail and the detail panel a larger one. With the Artifact tool, publish the photos with the page through `files` (`{"photos/x.jpg": "photos/x.jpg"}`). Don't add photos of living people, and ask before using a photo found on someone else's tree.
+
+**Pages in two languages.** When relatives read another language, keep one page per language, each from its own `tree.json`:
+
+```bash
+python3 $S/translate_template.py <skill>/assets/i18n/ru.json      # writes template-ru.html (English UI strings swapped)
+python3 $S/build_tree.py tree-ru.json family-tree-ru.html --template template-ru.html
+python3 $S/check_translation.py tree.json tree-ru.json             # same people, parents, grades, years and citations
+```
+
+`tree.json` stays the source of truth: change it first, change the translation to match, and run `check_translation.py` before every build. Set `languages` in both files so each page links to the other. For a new language, copy `assets/i18n/ru.json` and translate the right-hand strings.
+
 ### 9. Report to the user
 
 Keep it short, in this order:
@@ -251,6 +263,7 @@ If you can't make web requests (on claude.ai without network access, for example
 | `references/browser.md` | Working in the user's logged-in browser: own tabs, CAPTCHAs, remote-debugging setup. |
 | `references/tree-json.md` | Every field of `tree.json` and its markup. |
 | `assets/template.html` | The page; `build_tree.py` fills it in. |
+| `assets/i18n/ru.json` | Russian UI strings for `translate_template.py`. |
 | `assets/example-tree.json` | A small fictional tree showing every feature. |
 | `scripts/build_tree.py` | Validate `tree.json` and build the page, showing each person at no more than the weakest link below them. `--plan` lists the next round's targets. |
 | `scripts/check_page.mjs` | Headless-Chrome check and screenshot (Node 22+). |
@@ -259,3 +272,6 @@ If you can't make web requests (on claude.ai without network access, for example
 | `scripts/nli_press.mjs` | Search Israel's historical Jewish newspapers and read articles. |
 | `scripts/wayback_dump.py` | List and download an archived website. |
 | `scripts/make_share.py` | Make `share.json` for finding relatives who share an ancestor, and send it once the user agrees. |
+| `scripts/translate_template.py` | Make a translated copy of the page template from a string list in `assets/i18n/`. |
+| `scripts/check_translation.py` | Check that a translated `tree.json` matches the original in everything but wording. |
+| `scripts/pdf_pages.py` | Copy the page images out of a large scanned PDF (archive scans on Wikimedia Commons) without a PDF library. |

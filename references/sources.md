@@ -88,7 +88,7 @@ The user creates the accounts and logs in; you then work in your own tabs (see `
 - **Central Zionist Archives** (Jerusalem): the Jewish Agency's Immigration Department card index and immigrant lists (1919–1969) and immigration registers (1948–1970), with smaller series such as Yemenite immigrants (1949–50) and the Morocco office's forms (1950–54). Staff search these on request.
 - **Burial societies (Chevra Kadisha)**: many publish online burial searches, with the burial date, plot and sometimes the father's name and last address. Tel Aviv's is at kadisha.biz. BillionGraves covers many Israeli cemeteries with photos. Jerusalem has its own databases, for example for the Mount of Olives. Some burial-society sites block scripted browsers: hand the user the exact names to search (`browser.md`).
 - **Kibbutz and moshav archives**: most settlements keep their own archive, with members' files, obituaries from the local newsletter, and photos. Few are online. Find the archivist's contact on the settlement's website and draft a request (section 10).
-- **Family documents**: Israeli ID cards (teudat zehut, with their appendix) give both parents' first names, the date and place of birth, and the date of immigration. Ketubot and rabbinate marriage certificates give the fathers' names and sometimes the mothers' too. These are strong primary evidence: describe them on the page, and don't upload them. School certificates, CVs and letters of appointment give the birthplace, the schools and the year of immigration, and so point to the next archive.
+- **Family documents**: Israeli ID cards (teudat zehut, with their appendix) give both parents' first names, the date and place of birth, and the date of immigration. Ketubot and rabbinate marriage certificates give the fathers' names and sometimes the mothers' too. Immigrants from the former Soviet Union who married through the Rabbinate often went through a check of Jewish descent first. The file can hold copies of the parents' and grandparents' Soviet birth and marriage certificates. The person themselves can ask the Rabbinate for a copy. These are strong primary evidence: describe them on the page, and don't upload them. School certificates, CVs and letters of appointment give the birthplace, the schools and the year of immigration, and so point to the next archive.
 
 ## 6. Eastern and Central Europe, by country
 
@@ -102,9 +102,15 @@ The user creates the accounts and logs in; you then work in your own tabs (see `
   - **Revision lists** (household censuses of the 1790s to 1850s) name fathers and sons.
   - **JewishGen's Belarus and Ukraine databases** index many of them.
   - **FamilySearch** has filmed some of them.
-  - **Ukrainian archive scans** are widely shared on Wikimedia Commons by a volunteer project.
+  - **Ukrainian archive scans** are widely shared on Wikimedia Commons by a volunteer project. Each file is a whole archive file (fond, opis, delo) as one PDF, often hundreds of pages and several GB. Copy out only the pages you need with `scripts/pdf_pages.py`. Check the title pages: a file's year on Commons is sometimes wrong, and one file can cover several towns.
+  - **Town of registration.** Revision lists and later family lists name the town where a family was *registered*, which can be far from where it lived. A family registered in one town may have lived in another province for decades. Search the registration town, and also lists of residents registered elsewhere (JewishGen's Ukraine databases have such lists, for example for 1875).
+  - **Bessarabia (now Moldova)**: JewishGen's Bessarabia database indexes revision lists (including the Jewish farming colonies) and metric books from the National Archives of the Republic of Moldova, with the fond, opis and delo for each entry. Families moved often between Podolia and Bessarabia.
 
   Dates are in the Julian calendar.
+- **The Soviet period (1917–1991)**:
+  - **WWII soldiers**: Pamyat Naroda (pamyat-naroda.ru), Podvig Naroda and OBD Memorial hold award records, call-up lists and loss reports. They often give the birth year and place, the call-up office and the next of kin with an address. In 1985 every living veteran received the Order of the Patriotic War, so an award dated 1985 shows the man was still alive then. This can rule out a namesake who died earlier. Pamyat Naroda shows a CAPTCHA.
+  - **Civil registration (ZAGS)**: Soviet births, marriages and deaths stay with the registry office for decades (about 75–100 years) and are given only to relatives. This also applies in the former republics (Azerbaijan, Ukraine and others), where little is online. Draft a request for the user (section 10), and ask the family first for certificates at home.
+  - **Graves**: JOWBR has partial lists, some with photos, for Jewish cemeteries in former Soviet cities. Many emigrants are buried in Israel: search the Israeli burial databases too (section 5).
 - **Poland**:
   - **JRI-Poland**, for Jewish vital records;
   - **Geneteka**, an index by the Polish Genealogical Society;

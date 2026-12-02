@@ -38,6 +38,41 @@
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
+.plist, .tree-hint { display: none; }
+.tree-wrap { position: relative; min-width: 0; }
+.gen-col { position: absolute; inset: 1px; overflow: hidden; pointer-events: none; border-radius: 13px; }
+.gen-col span { position: absolute; left: 8px; white-space: nowrap; font: 600 10.5px var(--f-body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: var(--surface); padding: 1px 6px; border-radius: 4px; }
+.plist .gen h3 { margin: 0 0 6px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.plist .people { display: grid; gap: 6px; }
+.pbtn { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 10px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; color: var(--ink); font: inherit; text-align: start; cursor: pointer; }
+.pbtn.sel { border-color: var(--accent); box-shadow: inset 4px 0 0 var(--accent); }
+.pbtn .nm { display: block; font-weight: 600; line-height: 1.3; }
+.pbtn .yr { display: block; color: var(--muted); font-size: 13px; }
+.pbtn .dot { flex: none; width: 11px; height: 11px; border-radius: 50%; }
+.pbtn .dot.ok { background: var(--ok); } .pbtn .dot.strong { background: var(--strong); } .pbtn .dot.lead { background: var(--lead); }
+@media (max-width: 700px) {
+  body { padding-block: 20px 48px; font-size: 16px; }
+  .wrap { gap: 22px; }
+  h1 { font-size: 32px; }
+  .lede { font-size: 15px; }
+  .facts { grid-template-columns: 1fr; }
+  .fact { grid-template-columns: 92px 1fr; align-items: baseline; gap: 10px; padding: 10px 14px; }
+  .fact b { font-size: 18px; }
+  .legend { gap: 8px; font-size: 13px; }
+  .legend > span { display: block; width: 100%; }
+  .tabs { position: sticky; top: 0; z-index: 10; background: var(--bg); }
+  .tab { flex: 1; padding: 15px 8px; font-size: 15px; }
+  .tree-head p { display: none; }
+  .tree-key { font-size: 12px; gap: 6px 12px; }
+  .plist { display: grid; gap: 16px; order: 1; }
+  .detail { order: 2; padding: 16px; scroll-margin-top: 64px; font-size: 16px; }
+  .tree-hint { display: block; order: 3; margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+  .tree-wrap { order: 4; }
+  .tree-scroll { max-height: 70vh; overflow: auto; }
+  .card { padding: 16px; }
+  h2 { font-size: 24px; }
+}
+
 body {
   margin: 0;
   background: var(--bg); color: var(--ink);
@@ -48,7 +83,7 @@ body {
 }
 a { color: var(--accent); text-underline-offset: 2px; }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
-.wrap { max-width: 1290px; margin: 0 auto; display: grid; gap: 34px; }
+.wrap { max-width: 1600px; margin: 0 auto; display: grid; gap: 34px; }
 .narrow { max-width: 900px; width: 100%; margin: 0 auto; }
 .panel { display: grid; gap: 40px; min-width: 0; }
 
@@ -120,12 +155,17 @@ h2 { margin: 0 0 6px; font-family: var(--f-display); font-size: 28px; font-weigh
 .name-alt { color: var(--muted); font-size: 13.5px; unicode-bidi: plaintext; }
 .name-main, .name-alt { text-align: left; }
 @media (max-width: 640px) { .d-badges { justify-items: start; } }
+.d-photo { width: 96px; height: 128px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); float: left; margin: 0 16px 8px 0; }
+.d-photo-cap { font-size: 12px; color: var(--muted); }
+.tree-svg .ph-ring { fill: none; stroke: var(--line); stroke-width: 1.5; }
 .life { font-family: var(--f-data); font-size: 13px; font-variant-numeric: tabular-nums; }
 .detail p, .card p { margin: 0; max-width: 72ch; }
 .sib-h { margin: 8px 0 0; font: 600 11.5px var(--f-body); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
 .sibs { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 14px; }
 .sibs li { border-top: 1px solid var(--line); padding-top: 9px; }
 .sibs li:first-child { border-top: 0; padding-top: 0; }
+.sibs li { display: flow-root; }
+.sibs .s-photo { width: 56px; height: 56px; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); float: left; margin: 2px 10px 4px 0; }
 .sibs .s-name { font: 700 16px var(--f-display); unicode-bidi: plaintext; }
 .sibs .s-yrs { font: 400 11.5px var(--f-data); color: var(--muted); margin-inline-start: 8px; }
 .sibs .s-tag { font-size: 11px; font-weight: 600; color: var(--strong); margin-inline-start: 8px; }
@@ -167,10 +207,17 @@ a.cite:hover { color: var(--accent); text-decoration-style: solid; }
 .nowrap { white-space: nowrap; }
 .fam { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .03em; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0 7px; margin-inline-start: 4px; vertical-align: 1px; white-space: nowrap; }
 @media (prefers-reduced-motion: no-preference) { a { transition: color .15s ease; } }
+.lang { display: flex; justify-content: flex-end; padding-top: 12px; }
+.lang div { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; background: var(--surface); }
+.lang a, .lang span { font: 600 13px/1 var(--f-body); padding: 7px 12px; border-radius: 999px; text-decoration: none; color: var(--muted); }
+.lang a:hover { color: var(--ink); }
+.lang span { background: var(--accent); color: var(--bg); }
+.lang[hidden] { display: none; }
 </style>
 </head>
 <body>
 <div class="wrap">
+<nav class="lang narrow" id="lang" aria-label="Language" hidden></nav>
 
 <header class="narrow" id="head"></header>
 
@@ -184,8 +231,13 @@ a.cite:hover { color: var(--accent); text-decoration-style: solid; }
     <p>The starting person is at the bottom, with each generation above. Select a person to see who they were and what proves the link.</p>
     <div class="tree-key" id="tree-key"></div>
   </div>
-  <div class="tree-scroll" id="tree-scroll">
-    <svg class="tree-svg" id="tree-svg" role="group" aria-label="Pedigree chart"></svg>
+  <div class="plist" id="plist"></div>
+  <p class="tree-hint">Full chart below — swipe sideways to see every branch.</p>
+  <div class="tree-wrap">
+    <div class="tree-scroll" id="tree-scroll">
+      <svg class="tree-svg" id="tree-svg" role="group" aria-label="Pedigree chart"></svg>
+    </div>
+    <div class="gen-col" id="gen-col" aria-hidden="true"></div>
   </div>
   <div class="detail" id="detail" aria-live="polite"></div>
 </div>
@@ -199,7 +251,7 @@ a.cite:hover { color: var(--accent); text-decoration-style: solid; }
 /*TREE_DATA*/
 (function () {
   var T = TREE, P = T.people, SRC = T.sources || {};
-  var W = 156, H = 70, ROW = 116, TOP = 30, GAP = 16, GUTTER = 150;
+  var W = 156, H = 70, ROW = 116, TOP = 30, GAP = 16, GUTTER = 16;
   var STATUS = { ok: "Confirmed", strong: "Strong", lead: "Lead" };
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -274,7 +326,9 @@ a.cite:hover { color: var(--accent); text-decoration-style: solid; }
 
   var svg = document.getElementById("tree-svg"), NS = "http://www.w3.org/2000/svg";
   svg.setAttribute("viewBox", VX + " 0 " + VW + " " + VH);
-  svg.style.width = Math.round(VW * 0.8) + "px";
+  // fit the whole chart in the box, but never smaller than 0.62 (text stays readable); below that the box scrolls
+  function fitTree() { var bw = svg.parentNode.clientWidth - 2; if (bw > 0) svg.style.width = Math.round(Math.max(VW * 0.62, Math.min(VW * 0.8, bw))) + "px"; }
+  fitTree();
   function el(name, attrs, parent) {
     var e = document.createElementNS(NS, name);
     for (var k in attrs) e.setAttribute(k, attrs[k]);
@@ -283,7 +337,6 @@ a.cite:hover { color: var(--accent); text-decoration-style: solid; }
   }
   for (var g = 1; g <= MAXG; g++) {
     el("line", { x1: VX + 10, x2: VX + VW - 10, y1: y(g) + H / 2, y2: y(g) + H / 2, "class": "gen-rule" });
-    el("text", { x: VX + 12, y: y(g) + H / 2 - 6, "class": "gen-txt" }).textContent = genLabel(g);
   }
   // edges and marriage lines (under the boxes)
   Object.keys(X).forEach(function (id) {
@@ -302,10 +355,19 @@ a.cite:hover { color: var(--accent); text-decoration-style: solid; }
     var g = el("g", { "class": "node" + (DIRECT[id] ? " direct" : "") + (p.living ? " living" : ""), tabindex: "0", role: "button", "aria-label": (p.full || p.name) + ", " + rel(id) });
     el("rect", { x: x - W / 2, y: top, width: W, height: H, rx: 9, "class": "n-box" }, g);
     if (p.status) el("circle", { cx: x + W / 2 - 11, cy: top + 11, r: 4.5, "class": "s-" + p.status }, g);
+    var px = p.photo ? 22 : 0;
+    if (p.photo) {
+      var cid = "ph-" + id;
+      var cp = el("clipPath", { id: cid }, g); el("circle", { cx: x - W / 2 + 26, cy: top + H / 2, r: 20 }, cp);
+      var im = el("image", { x: x - W / 2 + 6, y: top + H / 2 - 20, width: 40, height: 40, preserveAspectRatio: "xMidYMid slice", "clip-path": "url(#" + cid + ")" }, g);
+      im.setAttribute("href", p.photo);
+      el("circle", { cx: x - W / 2 + 26, cy: top + H / 2, r: 20, "class": "ph-ring" }, g);
+    }
     var sub = p.years || (p.place && !p.living);
-    el("text", { x: x, y: top + (sub ? 26 : 41), "text-anchor": "middle", "class": "t-name" + ((p.name || "").length > 17 ? " small" : "") }, g).textContent = p.name;
-    if (p.years) el("text", { x: x, y: top + 45, "text-anchor": "middle", "class": "t-years" }, g).textContent = p.years;
-    if (p.place && !p.living) el("text", { x: x, y: top + (p.years ? 60 : 47), "text-anchor": "middle", "class": "t-place" }, g).textContent = p.place;
+    var fs = Math.max(10, Math.min(15.5, (W - (px ? 60 : 20)) / (Math.max(1, (p.name || "").length) * 0.56)));
+    el("text", { x: x + px, y: top + (sub ? 26 : 41), "text-anchor": "middle", "class": "t-name", style: "font-size:" + fs.toFixed(1) + "px" }, g).textContent = p.name;
+    if (p.years) el("text", { x: x + px, y: top + 45, "text-anchor": "middle", "class": "t-years" }, g).textContent = p.years;
+    if (p.place && !p.living) el("text", { x: x + px, y: top + (p.years ? 60 : 47), "text-anchor": "middle", "class": "t-place" }, g).textContent = p.place;
     if (p.siblings && p.siblings.length) {
       var sb = el("g", { "class": "sib", tabindex: "0", role: "button", "aria-expanded": "false", "aria-label": "Show brothers and sisters of " + (p.full || p.name) }, g);
       el("circle", { cx: x - W / 2 + 2, cy: top + 2, r: 9.5 }, sb);
@@ -321,7 +383,7 @@ a.cite:hover { color: var(--accent); text-decoration-style: solid; }
 
   function sibList(p) {
     return '<ul class="sibs">' + p.siblings.map(function (it) {
-      return '<li><span class="s-name">' + esc(it.name) + '</span>' + (it.years ? '<span class="s-yrs">' + esc(it.years) + '</span>' : '') +
+      return '<li>' + (it.photo ? '<img class="s-photo" src="' + esc(it.photo) + '" alt="Photo of ' + esc(it.name) + '">' : '') + '<span class="s-name">' + esc(it.name) + '</span>' + (it.years ? '<span class="s-yrs">' + esc(it.years) + '</span>' : '') +
         (it.half ? '<span class="s-tag">half-sibling</span>' : '') + (it.possible ? '<span class="s-tag">possible</span>' : '') +
         (it.text ? '<p>' + cited(it.text) + '</p>' : '') + '</li>';
     }).join("") + '</ul>' + (p.siblings_note ? '<p class="sib-note">' + cited(p.siblings_note) + '</p>' : '');
@@ -332,7 +394,8 @@ a.cite:hover { color: var(--accent); text-decoration-style: solid; }
   }
   function personHead(id) {
     var p = P[id];
-    return '<div class="d-top"><div><div class="d-rel">' + esc(rel(id)) + '</div>' +
+    var ph = p.photo ? '<div><img class="d-photo" src="' + esc(p.photo) + '" alt="Photo of ' + esc(p.full || p.name) + '">' + (p.photo_caption ? '<div class="d-photo-cap">' + cited(p.photo_caption) + '</div>' : '') + '</div>' : '';
+    return ph + '<div class="d-top"><div><div class="d-rel">' + esc(rel(id)) + '</div>' +
       '<div class="name-main">' + esc(p.full || p.name) + '</div>' + (p.alt ? '<div class="name-alt">' + esc(p.alt) + '</div>' : '') + '</div>' +
       '<div class="d-badges">' + (p.when ? '<span class="life">' + esc(p.when) + '</span>' : '') +
       (p.status ? '<span class="chip ' + p.status + '">' + STATUS[p.status] + '</span>' : '') + '</div></div>';
@@ -370,6 +433,7 @@ a.cite:hover { color: var(--accent); text-decoration-style: solid; }
   var detail = document.getElementById("detail");
   function select(id) {
     Object.keys(nodes).forEach(function (k) { nodes[k].classList.toggle("sel", k === id); });
+    [].forEach.call(document.querySelectorAll(".pbtn"), function (b) { b.classList.toggle("sel", b.dataset.id === id); });
     var p = P[id];
     detail.innerHTML = personHead(id) + '<p>' + cited(p.text || "") + '</p>' +
       '<div class="sib-h">Brothers and sisters</div>' + sibBlock(p) +
@@ -380,6 +444,25 @@ a.cite:hover { color: var(--accent); text-decoration-style: solid; }
       if (t) t.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     });
   }
+
+  // ---- phone list: every person as a large button, generation by generation ----
+  var plh = "";
+  for (var pg = 1; pg <= MAXG; pg++) {
+    var pids = order.filter(function (k) { return G[k] === pg; }).sort(function (a, b) { return X[a] - X[b]; });
+    if (!pids.length) continue;
+    plh += '<div class="gen"><h3>' + esc(genLabel(pg)) + '</h3><div class="people">' + pids.map(function (id) {
+      var p = P[id];
+      return '<button type="button" class="pbtn" data-id="' + esc(id) + '"><span><span class="nm">' + esc(p.name) + '</span><span class="yr">' + esc(rel(id)) + (p.years ? ' · ' + esc(p.years) : '') + '</span></span>' +
+        (p.living ? '' : '<span class="dot ' + esc(p.status || "lead") + '" aria-label="' + esc(STATUS[p.status || "lead"]) + '"></span>') + '</button>';
+    }).join("") + '</div></div>';
+  }
+  var plist = document.getElementById("plist");
+  plist.innerHTML = plh;
+  plist.addEventListener("click", function (e) {
+    var b = e.target.closest(".pbtn"); if (!b) return;
+    select(b.dataset.id);
+    detail.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  });
 
   // ---- header ----
   var head = '<div class="eyebrow">' + esc(T.subtitle || "") + '</div>' +
@@ -430,14 +513,33 @@ a.cite:hover { color: var(--accent); text-decoration-style: solid; }
   }
   if (T.versions && T.versions.length) rec += '<section><h2>Changes</h2><ul class="log">' + T.versions.slice().reverse().map(function (v) { return '<li><b>v' + esc(v.v) + ' · ' + esc(v.date) + '</b>' + cited(v.notes) + '</li>'; }).join("") + '</ul></section>';
   document.getElementById("panel-records").innerHTML = rec;
+  // optional switch between language versions of the page; the hash keeps the selected person
+  if (T.languages) {
+    var lnav = document.getElementById("lang");
+    lnav.innerHTML = "<div>" + T.languages.map(function (l) {
+      return l.href ? '<a href="' + esc(l.href) + '" lang="' + esc(l.lang || "") + '" hreflang="' + esc(l.lang || "") + '">' + esc(l.label) + "</a>" : '<span aria-current="page">' + esc(l.label) + "</span>";
+    }).join("") + "</div>";
+    lnav.hidden = false;
+    lnav.addEventListener("click", function (e) { var a = e.target.closest("a"); if (a) a.href = a.getAttribute("href").split("#")[0] + location.hash; });
+  }
   document.getElementById("foot").innerHTML = cited(T.footer || "Research compiled with Claude. Corrections and documents from the family are welcome.");
 
   // ---- tabs ----
   var tabs = { tree: document.getElementById("tab-tree"), records: document.getElementById("tab-records") };
   var panels = { tree: document.getElementById("panel-tree"), records: document.getElementById("panel-records") };
   var scroller = document.getElementById("tree-scroll");
+  var gcol = document.getElementById("gen-col"), gh = "";
+  for (var lg = 1; lg <= MAXG; lg++) gh += '<span data-g="' + lg + '">' + esc(genLabel(lg)) + '</span>';
+  gcol.innerHTML = gh;
+  function placeGen() {
+    var sc = svg.getBoundingClientRect().height / VH;
+    [].forEach.call(gcol.children, function (sp) { sp.style.top = ((y(+sp.dataset.g) - 24) * sc - scroller.scrollTop) + "px"; });
+  }
+  scroller.addEventListener("scroll", placeGen);
+  window.addEventListener("resize", function () { fitTree(); placeGen(); });
   function centreTree() {
     requestAnimationFrame(function () {
+      fitTree(); placeGen();
       var w = svg.getBoundingClientRect().width;
       if (w > scroller.clientWidth) scroller.scrollLeft = ((X[T.root] - VX) / VW) * w - scroller.clientWidth / 2;
     });

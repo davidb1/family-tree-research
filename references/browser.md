@@ -38,3 +38,8 @@ Check that it works: `node scripts/browser_tab.mjs list`.
 - **Use the site's own data endpoints from inside the tab.** Many sites load search results as JSON or XML. Running `fetch()` inside your tab with `browser_tab.mjs eval` sends the user's cookies and passes the bot check. `nli_press.mjs` does this for the National Library of Israel.
 - **Read the text, not screenshots**, wherever you can. Use screenshots for handwriting and images, and zoom in on the relevant entry.
 - **Write down the exact record URL** while the record is open. Finding it again later costs far more.
+- **Some buttons work only as real clicks.** For example, JewishGen's results page has a "List N records" button for each database. It runs a script and opens the records in a new tab. A click sent from JavaScript can fail; a click at the button's position in a screenshot works.
+- **Search narrow, don't page wide.** A surname plus a town gives a short list. Paging through a long results list inside a frame is slow and can time out.
+- **MyHeritage searches can be opened by URL.** In the search page's `qname` parameter, `Name+fn.<first>+fnmo.1+ln.<last>+lnmo.3` sets the name and how strictly it must match. `&qevents-event1=Event+et.any+ep.<place>+epmo.similar&qevents=List` limits it to a place.
+- **Read a headstone from the thumbnail.** BillionGraves' full-size photos need a paid plan, but the thumbnail on the record page is often readable. Zoom in and take a screenshot of it.
+- **Return only the fields you need from page scripts.** Some browser tools hide output that looks like cookies or URL query strings. Return names, dates and record ids, not whole URLs.

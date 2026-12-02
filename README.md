@@ -4,6 +4,8 @@ A skill for Claude and Codex that builds a deep, verified family tree with you. 
 
 Most of the time it works on its own. When a site shows an "I'm not a robot" check, it brings that window to the front and asks you to click.
 
+> **This is a fork** of [tomerbod/family-tree-research](https://github.com/tomerbod/family-tree-research). It adds photos, a phone-friendly person list, pages in two languages, and sources for the former Soviet Union. See [CHANGELOG.md](CHANGELOG.md). The zip link below is for the original; to use this fork, clone it instead.
+
 **[Download the skill (zip)](https://github.com/tomerbod/family-tree-research/releases/latest/download/family-tree-research.zip)**
 
 ## Install
@@ -15,15 +17,15 @@ Most of the time it works on its own. When a site shows an "I'm not a robot" che
 
 **Claude Code**
 ```bash
-git clone https://github.com/tomerbod/family-tree-research ~/.claude/skills/family-tree-research
+git clone https://github.com/davidb1/family-tree-research ~/.claude/skills/family-tree-research
 ```
 
 **Codex (CLI or IDE extension)**
 ```bash
-git clone https://github.com/tomerbod/family-tree-research ~/.agents/skills/family-tree-research
+git clone https://github.com/davidb1/family-tree-research ~/.agents/skills/family-tree-research
 ```
 
-**Or just ask your model:** "Install the skill from https://github.com/tomerbod/family-tree-research".
+**Or just ask your model:** "Install the skill from https://github.com/davidb1/family-tree-research".
 
 It works best where it can run scripts and open a browser (Claude Code, Codex).
 

@@ -1,0 +1,158 @@
+{
+ "_note": "Pairs of exact strings: English text in assets/template.html, then its replacement. Used by scripts/translate_template.py.",
+ "lang": "ru",
+ "pairs": [
+  [
+   "    var base = g === 2 ? (s === \"f\" ? \"Mother\" : \"Father\") : (s === \"f\" ? \"grandmother\" : \"grandfather\");\n    if (g === 2) return base;\n    if (g === 3) return s === \"f\" ? \"Grandmother\" : \"Grandfather\";\n    if (g === 4) return \"Great-\" + base;\n    return (g - 3) + \"× great-\" + base;",
+   "    if (g === 2) return s === \"f\" ? \"Мать\" : \"Отец\";\n    if (g === 3) return s === \"f\" ? \"Бабушка\" : \"Дедушка\";\n    return \"Пра\" + \"пра\".repeat(g - 4) + (s === \"f\" ? \"бабушка\" : \"дедушка\");"
+  ],
+  [
+   "return g === 1 ? (T.root_label || \"Start\") : g === 2 ? \"Parents\" : g === 3 ? \"Grandparents\" : g === 4 ? \"Great-grandparents\" : (g - 3) + \"× great\";",
+   "return g === 1 ? (T.root_label || \"Начало\") : g === 2 ? \"Родители\" : g === 3 ? \"Бабушки и дедушки\" : \"Пра\" + \"пра\".repeat(g - 4) + \"бабушки и \" + \"пра\".repeat(g - 3) + \"дедушки\";"
+  ],
+  [
+   "aria-label=\"Views\"",
+   "aria-label=\"Вид\""
+  ],
+  [
+   "aria-selected=\"true\">Tree</button>",
+   "aria-selected=\"true\">Древо</button>"
+  ],
+  [
+   "aria-selected=\"false\">Records &amp; sources</button>",
+   "aria-selected=\"false\">Записи и источники</button>"
+  ],
+  [
+   "<p>The starting person is at the bottom, with each generation above. Select a person to see who they were and what proves the link.</p>",
+   "<p>Внизу — с кого начинается древо, выше — каждое следующее поколение. Нажмите на человека, чтобы узнать, кто он и какие записи это подтверждают.</p>"
+  ],
+  [
+   "Full chart below — swipe sideways to see every branch.",
+   "Ниже — полная схема древа. Проведите пальцем в сторону, чтобы увидеть все ветви."
+  ],
+  [
+   "aria-label=\"Pedigree chart\"",
+   "aria-label=\"Схема древа\""
+  ],
+  [
+   "var STATUS = { ok: \"Confirmed\", strong: \"Strong\", lead: \"Lead\" };",
+   "var STATUS = { ok: \"Подтверждено\", strong: \"Вероятно\", lead: \"Зацепка\" };"
+  ],
+  [
+   "'<span class=\"also\">(also: '",
+   "'<span class=\"also\">(также: '"
+  ],
+  [
+   "<span class=\"fam\">per family</span>$1",
+   "<span class=\"fam\">по словам семьи</span>$1"
+  ],
+  [
+   "return T.root_label || \"Starting person\";",
+   "return T.root_label || \"Начало\";"
+  ],
+  [
+   "\"Show brothers and sisters of \"",
+   "\"Показать братьев и сестёр: \""
+  ],
+  [
+   "'<span class=\"s-tag\">half-sibling</span>'",
+   "'<span class=\"s-tag\">сводный</span>'"
+  ],
+  [
+   "'<span class=\"s-tag\">possible</span>'",
+   "'<span class=\"s-tag\">возможно</span>'"
+  ],
+  [
+   "\"Living relatives are not listed here.\"",
+   "\"Живые родственники здесь не указаны.\""
+  ],
+  [
+   "\"No brothers or sisters found in the sources so far.\"",
+   "\"Братья и сёстры в источниках пока не найдены.\""
+  ],
+  [
+   "alt=\"Photo of '",
+   "alt=\"Фото: '"
+  ],
+  [
+   "\"Brothers and sisters of \"",
+   "\"Братья и сёстры: \""
+  ],
+  [
+   "aria-label=\"Close\">×</button><h4>Brothers and sisters of<b>",
+   "aria-label=\"Закрыть\">×</button><h4>Братья и сёстры<b>"
+  ],
+  [
+   "\"Maternal line\" : \"Surname line\"",
+   "\"Линия матери\" : \"Линия фамилии\""
+  ],
+  [
+   "var kind = SRC[k].kind || \"Other\";",
+   "var kind = SRC[k].kind || \"Другое\";"
+  ],
+  [
+   "\"Research compiled with Claude. Corrections and documents from the family are welcome.\"",
+   "\"Исследование составлено с помощью Claude. Исправления и документы от семьи приветствуются.\""
+  ],
+  [
+   ">See this person in the records<",
+   ">Посмотреть этого человека в записях<"
+  ],
+  [
+   ">Confirmed</span> a primary record states the link<",
+   ">Подтверждено</span> связь прямо указана в документе<"
+  ],
+  [
+   ">Strong</span> several sources agree, no single record states it<",
+   ">Вероятно</span> несколько источников совпадают, но ни один не говорит прямо<"
+  ],
+  [
+   ">Lead</span> compiled tree, family memory or a single indirect source<",
+   ">Зацепка</span> чужое древо, память семьи или один косвенный источник<"
+  ],
+  [
+   ">Dotted-underlined statements</span> open the record they come from, in a new tab. <span class=\"fam\">per family</span> marks what the family remembers and no record found so far states.",
+   ">Подчёркнутые пунктиром фразы</span> открывают документ, из которого они взяты, в новой вкладке. <span class=\"fam\">по словам семьи</span> — то, что помнит семья и чего пока нет в найденных документах."
+  ],
+  [
+   "<span class=\"chip ok\">Confirmed</span><span class=\"chip strong\">Strong</span><span class=\"chip lead\">Lead</span>",
+   "<span class=\"chip ok\">Подтверждено</span><span class=\"chip strong\">Вероятно</span><span class=\"chip lead\">Зацепка</span>"
+  ],
+  [
+   "</span>brothers and sisters</span>",
+   "</span>братья и сёстры</span>"
+  ],
+  [
+   "stroke-dasharray=\"5 4\"/></svg> link not proven</span>",
+   "stroke-dasharray=\"5 4\"/></svg> связь не доказана</span>"
+  ],
+  [
+   "<h2>Generation by generation</h2><p class=\"section-note\">Everything known about each person, with the record behind every statement.</p>",
+   "<h2>Поколение за поколением</h2><p class=\"section-note\">Всё, что известно о каждом человеке, и документ за каждым утверждением.</p>"
+  ],
+  [
+   "<h2>Open questions</h2><p class=\"section-note\">What is still unproven, and the record that would settle it.</p>",
+   "<h2>Открытые вопросы</h2><p class=\"section-note\">Что ещё не доказано и какой документ мог бы это решить.</p>"
+  ],
+  [
+   "<h2>Searched, not found</h2><p class=\"section-note\">Records already checked without result, so nobody searches them again.</p>",
+   "<h2>Искали, но не нашли</h2><p class=\"section-note\">Источники, которые уже проверены без результата, чтобы их не искали снова.</p>"
+  ],
+  [
+   "<h2>Sources</h2><p class=\"section-note\">Every record cited on this page.</p>",
+   "<h2>Источники</h2><p class=\"section-note\">Все документы, на которые ссылается эта страница.</p>"
+  ],
+  [
+   "<h2>Changes</h2>",
+   "<h2>Изменения</h2>"
+  ],
+  [
+   "aria-label=\"Language\"",
+   "aria-label=\"Язык\""
+  ],
+  [
+   "'<div class=\"sib-h\">Brothers and sisters</div>'",
+   "'<div class=\"sib-h\">Братья и сёстры</div>'"
+  ]
+ ]
+}

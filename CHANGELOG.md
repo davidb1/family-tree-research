@@ -1,5 +1,15 @@
 # Changes
 
+## 02.12.2026 (fork)
+Improvements from using the skill on two families from the former Soviet Union.
+- Page: photos of people who have died (`photo`, `photo_caption`), as a round thumbnail in the box, a larger one in the detail panel, and next to siblings.
+- Page on phones: every person as a large button, generation by generation, above the chart; sticky tabs; the chart scrolls in its own box.
+- Chart: fits the width of the box (but never so small that names can't be read), generation labels that stay on the left while the chart scrolls, and names that shrink to fit their box.
+- Pages in two languages: `languages` in `tree.json` adds a switch between versions, and keeps the selected person. `scripts/translate_template.py` makes a translated template from a string list (`assets/i18n/ru.json`, Russian). `scripts/check_translation.py` checks that the two `tree.json` files match in people, parents, grades, years and citations.
+- `scripts/pdf_pages.py`: copy single pages out of large scanned archive PDFs (for example on Wikimedia Commons) without a PDF library.
+- Sources: the Soviet period (WWII award and loss records, and how a 1985 award rules out namesakes; ZAGS records; graves), the town of registration, Bessarabia, Wikimedia Commons archive files, and Rabbinate files for immigrants from the former Soviet Union.
+- Browser tips: JewishGen's "List records" buttons, narrow searches, MyHeritage search URLs, BillionGraves thumbnails, and output that browser tools hide.
+
 ## 21.11.2026
 Families from North Africa and the Middle East, after a reader pointed out that the skill assumed Eastern European roots.
 - The first questions ask where each line lived before anything else, and ask for names in the languages the family actually used (French or Arabic as well as Yiddish or Russian).

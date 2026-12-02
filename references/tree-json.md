@@ -24,6 +24,7 @@
 | `searched` | | `[{"what": "…", "result": "…"}]`: searches already made without result. |
 | `versions` | | `[{"v": 3, "date": "…", "notes": "…"}]`: the change log, shown newest first. |
 | `footer` | | The footer line. |
+| `languages` | | A switch to other language versions of the page: `[{"label": "English"}, {"label": "Русский", "href": "ru.html", "lang": "ru"}]`. The entry without `href` is the current page. The selected person carries over. |
 
 ## People
 
@@ -41,8 +42,10 @@
 | `living` | `true`: dashed box, with no place and no siblings. Give a living person only `name`, an optional birth `years`, parents, and a one-line `text`. |
 | `rel` | Override the computed relationship ("Great-grandmother"). |
 | `text` | What is known, with markup (below). |
-| `siblings` | `[{"name", "years", "text", "half": true, "possible": true}]`, shown behind the "+" button. |
+| `siblings` | `[{"name", "years", "text", "photo", "half": true, "possible": true}]`, shown behind the "+" button. |
 | `siblings_note` | A note under the siblings list, or the text shown when there are none. |
+| `photo` | A photo of a person who has died: a path next to the page (`photos/sara.jpg`) or a URL. Drawn as a round thumbnail in the box and larger in the detail panel. Siblings take `photo` too. |
+| `photo_caption` | A line under the photo, with markup: who took it, when, and where it comes from. |
 
 ## Names and dates
 
